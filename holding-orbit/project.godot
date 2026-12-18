@@ -32,6 +32,7 @@ enabled=PackedStringArray("res://addons/blender_path3d_import/plugin.cfg")
 [global_group]
 
 level="reference to level root node"
+player=""
 
 [gui]
 

@@ -25,12 +25,13 @@ orbit_path_follower = NodePath("../..")
 auto_orbit_speed = 0.005
 auto_orbit_direction = 2
 
-[node name="Player" parent="." unique_id=979041562 instance=ExtResource("2_tn8gh")]
+[node name="Player" parent="." unique_id=979041562 groups=["player"] instance=ExtResource("2_tn8gh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4838958, 2.3841858e-07, 1.288548)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1143129012]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 6, 0)
 script = ExtResource("4_4oib7")
+player_focus_bias = 0.8
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1399920116]
 environment = SubResource("Environment_tn8gh")
