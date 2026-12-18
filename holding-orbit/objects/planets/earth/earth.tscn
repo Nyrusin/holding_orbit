@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ct3ub7ajtucwa"]
+
+[ext_resource type="Script" uid="uid://co1idutjfbbpl" path="res://objects/components/orbit_object.gd" id="1_c1ndn"]
+[ext_resource type="PackedScene" uid="uid://dotg68mkqfi37" path="res://objects/planets/earth/models/earth_model.glb" id="2_djoxb"]
+[ext_resource type="Material" uid="uid://smtdltnxfxrq" path="res://objects/planets/earth/models/materials/mat_earth.tres" id="3_c1ndn"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_l6yym"]
+height = 1.0
+radius = 2.8
+
+[node name="Earth" type="Area3D" unique_id=1312856782 node_paths=PackedStringArray("orbit_paths")]
+script = ExtResource("1_c1ndn")
+orbit_paths = [NodePath("earth_model/Orbit_Curve"), NodePath("earth_model/Moon_Orbit_Curve")]
+
+[node name="earth_model" parent="." unique_id=1074298052 instance=ExtResource("2_djoxb")]
+
+[node name="Sphere" parent="earth_model" index="0" unique_id=1890095810]
+material_override = ExtResource("3_c1ndn")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1070174999]
+shape = SubResource("CylinderShape3D_l6yym")
+
+[editable path="earth_model"]

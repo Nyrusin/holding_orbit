@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://uh11gnjxxiys"]
+
+[ext_resource type="Script" uid="uid://co1idutjfbbpl" path="res://objects/components/orbit_object.gd" id="1_s54ub"]
+[ext_resource type="PackedScene" uid="uid://cbeymm1hns6cn" path="res://objects/planets/earth/moons/moon/earthmoon.glb" id="2_c5ssy"]
+[ext_resource type="PackedScene" uid="uid://bvnsh3cv76yr5" path="res://objects/components/orbit_control_component.tscn" id="2_s54ub"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4jxbk"]
+height = 0.5
+radius = 1.315
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_c5ssy"]
+height = 0.5
+radius = 2.0
+
+[node name="EarthMoon" type="Area3D" unique_id=1564994446 node_paths=PackedStringArray("orbit_paths")]
+script = ExtResource("1_s54ub")
+orbit_paths = [NodePath("earthmoon/MoonOrbitPath")]
+
+[node name="earthmoon" parent="." unique_id=554624261 instance=ExtResource("2_c5ssy")]
+
+[node name="OrbitControlComponent" parent="." unique_id=1478511667 instance=ExtResource("2_s54ub")]
+auto_orbit = true
+preferred_orbit = 1
+auto_orbit_direction = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OrbitControlComponent" unique_id=1489522552]
+shape = SubResource("CylinderShape3D_4jxbk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=536763873]
+shape = SubResource("CylinderShape3D_c5ssy")
+
+[editable path="earthmoon"]

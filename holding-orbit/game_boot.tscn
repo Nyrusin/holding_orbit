@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://00xoktyul2i"]
+
+[ext_resource type="Script" uid="uid://bh1pe1qc8ixmo" path="res://game_boot.gd" id="1_fvxr3"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_b6lp3"]
+stream_count = 10
+stream_0/volume = 0.0
+stream_1/volume = -60.0
+stream_2/volume = 0.0
+stream_3/volume = 0.0
+stream_4/volume = -60.0
+stream_5/volume = -60.0
+stream_6/volume = -60.0
+stream_7/volume = -60.0
+stream_8/volume = -60.0
+stream_9/volume = -60.0
+
+[node name="Main" type="Node" unique_id=1678287295 node_paths=PackedStringArray("world_3d", "gui")]
+script = ExtResource("1_fvxr3")
+world_3d = NodePath("Game")
+gui = NodePath("UI")
+
+[node name="Game" type="Node3D" parent="." unique_id=1550893969]
+
+[node name="UI" type="Control" parent="." unique_id=1219007064]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1861420913]
+stream = SubResource("AudioStreamSynchronized_b6lp3")
+volume_db = -5.0
+autoplay = true

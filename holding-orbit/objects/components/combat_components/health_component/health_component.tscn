@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bjaubucdyl4cn"]
+
+[ext_resource type="Script" uid="uid://cka1fcfkqx2fh" path="res://objects/components/combat_components/health_component/health_component.gd" id="1_e0vyo"]
+
+[node name="HealthComponent" type="Node" unique_id=2047961905]
+script = ExtResource("1_e0vyo")

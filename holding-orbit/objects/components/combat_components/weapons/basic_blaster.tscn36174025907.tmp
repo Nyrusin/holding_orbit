@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://daoyv1amrb0kk"]
+
+[ext_resource type="Script" uid="uid://ckgej1xr7bv0y" path="res://objects/components/combat_components/weapons/weapon.gd" id="1_uygam"]
+[ext_resource type="PackedScene" uid="uid://bxijvnyuha14u" path="res://objects/components/combat_components/bullet/bullet.tscn" id="2_48bl0"]
+
+[node name="BasicBlaster" type="Node3D" unique_id=375359817 node_paths=PackedStringArray("bullet_spawner_ray")]
+script = ExtResource("1_uygam")
+bullet_spawner_ray = NodePath("RayCast3D")
+bullet_scene = ExtResource("2_48bl0")
+weapon_damage = null
+attack_cooldown = null
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1382729044]
+target_position = Vector3(0, 0, -1)
+
+[node name="CooldownTimer" type="Timer" parent="." unique_id=295465057]
+one_shot = true

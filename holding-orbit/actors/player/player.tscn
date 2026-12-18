@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://druaems36ku8h"]
+
+[ext_resource type="Script" uid="uid://cmso8mlqkcry" path="res://actors/player/player.gd" id="1_nvxhs"]
+[ext_resource type="PackedScene" uid="uid://bod68kf4r1kuc" path="res://actors/player/mesh_player.blend" id="2_ilk7j"]
+[ext_resource type="PackedScene" uid="uid://bvnsh3cv76yr5" path="res://objects/components/orbit_control_component.tscn" id="3_ax26v"]
+[ext_resource type="PackedScene" uid="uid://daoyv1amrb0kk" path="res://objects/components/combat_components/weapons/basic_blaster.tscn" id="4_lsqbn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ilk7j"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ilk7j"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ax26v"]
+size = Vector3(1, 0.25, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=321201885]
+collision_layer = 11
+script = ExtResource("1_nvxhs")
+
+[node name="mesh_player" parent="." unique_id=2024465620 instance=ExtResource("2_ilk7j")]
+
+[node name="Cube" parent="mesh_player" index="0" unique_id=1715272078]
+surface_material_override/0 = SubResource("StandardMaterial3D_ilk7j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1236473990]
+shape = SubResource("BoxShape3D_ilk7j")
+
+[node name="OrbitControlComponent" parent="." unique_id=1478511667 instance=ExtResource("3_ax26v")]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="OrbitControlComponent" unique_id=1793105478]
+shape = SubResource("BoxShape3D_ax26v")
+
+[node name="BasicBlaster" parent="." unique_id=375359817 instance=ExtResource("4_lsqbn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1453639)
+
+[editable path="mesh_player"]

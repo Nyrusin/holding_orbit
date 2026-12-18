@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://smtdltnxfxrq"]
+
+[ext_resource type="Texture2D" uid="uid://kfn8ffgxpbjg" path="res://objects/planets/earth/models/materials/tex_earth.jpg" id="1_ns38q"]
+
+[resource]
+resource_name = "mat_earth"
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_ns38q")
+texture_filter = 0

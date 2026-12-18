@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bhu8emaqvm8lx"]
+
+[ext_resource type="Script" uid="uid://co1idutjfbbpl" path="res://objects/components/orbit_object.gd" id="1_l6yym"]
+
+[node name="OrbitComponent" type="Area3D" unique_id=995461636]
+script = ExtResource("1_l6yym")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

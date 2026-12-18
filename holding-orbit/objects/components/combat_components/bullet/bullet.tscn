@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bxijvnyuha14u"]
+
+[ext_resource type="Script" uid="uid://b6n75sbqivpfu" path="res://objects/components/combat_components/bullet/bullet.gd" id="1_e4tjh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rj685"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_e4tjh"]
+material = SubResource("StandardMaterial3D_rj685")
+radius = 0.025
+height = 0.24768066
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rj685"]
+radius = 0.155
+height = 0.31
+
+[node name="Bullet" type="Area3D" unique_id=847743018]
+collision_mask = 0
+script = ExtResource("1_e4tjh")
+
+[node name="LifeTimer" type="Timer" parent="." unique_id=582738281]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=972237070]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.740914e-09, 0.10845947)
+mesh = SubResource("CapsuleMesh_e4tjh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=251496782]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_rj685")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]

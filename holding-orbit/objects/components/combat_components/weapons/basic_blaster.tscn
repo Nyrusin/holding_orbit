@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://daoyv1amrb0kk"]
+
+[ext_resource type="Script" uid="uid://ckgej1xr7bv0y" path="res://objects/components/combat_components/weapons/weapon.gd" id="1_uygam"]
+[ext_resource type="PackedScene" uid="uid://bxijvnyuha14u" path="res://objects/components/combat_components/bullet/bullet.tscn" id="2_48bl0"]
+
+[node name="BasicBlaster" type="Node3D" unique_id=375359817 node_paths=PackedStringArray("bullet_spawner")]
+script = ExtResource("1_uygam")
+bullet_spawner = NodePath("Marker3D")
+bullet_scene = ExtResource("2_48bl0")
+bullet_travel_time = 1.0
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=406069368]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CooldownTimer" type="Timer" parent="." unique_id=295465057]
+one_shot = true
